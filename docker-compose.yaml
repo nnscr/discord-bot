@@ -4,5 +4,6 @@ services:
     restart: unless-stopped
     volumes:
       - ./var:/app/var
+      - ./ai:/app/ai
     env_file:
       - .env

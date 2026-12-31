@@ -1,0 +1,13 @@
+# Local state and secrets never belong in the image.
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+node_modules
+**/node_modules
+var
+**/memory.db
+**/memory.db-*
+bot-neu
+ai/backup.md

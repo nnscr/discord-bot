@@ -1,6 +1,6 @@
 import { Listener } from "@sapphire/framework"
 import { Message, TextChannel } from "discord.js"
-import { readFileSync } from "fs"
+import { loadSystemPrompt } from "../system-prompt"
 import { OpenAI } from "openai"
 import { getMemory, saveMemory } from "../database"
 
@@ -87,7 +87,7 @@ export class ChatListener extends Listener {
 
         try {
             const history = getMemory(memoryIdentifier)
-            const systemPrompt = readFileSync("ai/system-prompt.md").toString()
+            const systemPrompt = loadSystemPrompt()
 
             // Prepare messages array
             const messages: any[] = [

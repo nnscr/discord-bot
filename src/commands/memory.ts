@@ -1,6 +1,7 @@
 import { Command } from "@sapphire/framework"
 import { Message } from "discord.js"
 import { getMemory } from "../database"
+import { getMessageMemoryIdentifier } from "../listeners/chat"
 
 export class MemoryCommand extends Command {
     public constructor(context: Command.LoaderContext, options: Command.Options) {
@@ -12,7 +13,7 @@ export class MemoryCommand extends Command {
     }
 
     public override async messageRun(message: Message) {
-        const history = getMemory(message.author.id)
+        const history = getMemory(getMessageMemoryIdentifier(message))
 
         if (!history.length) {
             return message.reply("📭 Kein Plan wer du bist.")
